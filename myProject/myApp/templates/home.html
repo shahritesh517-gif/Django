@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Home - My Store{% endblock %}
+
+{% block content %}
+<h1>Welcome to Our E-commerce Store</h1>
+<p>Find the Best Products at Affordable Prices.</p>
+
+<h2>Featured Products</h2>
+<div id="Products">
+  {% if products %}
+    <ul>
+      {% for product in products %}
+        <li>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description | truncatewords:100 }}</p>
+          <p>Price: ${{ product.price }}</p>
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="100">
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No products available at the moment. Please check back later.</p>
+  {% endif %}
+</div>
+{% endblock %}
